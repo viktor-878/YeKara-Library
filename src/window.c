@@ -11,10 +11,10 @@
 #include <X11/Xlib.h>
 #include <X11/xpm.h>
 
-#include "yk/window.h"
-#include "yk/style.h"
-#include "yk/gzi.h"
-#include "yk/bundle.h"
+#include "Yk/window.h"
+#include "Yk/style.h"
+#include "Yk/gzi.h"
+#include "Yk/bundle.h"
 
 
 static int load_bundle_icon(Widget toplevel, char *argv0)
