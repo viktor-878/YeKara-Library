@@ -4,7 +4,7 @@
 #include <strings.h>
 #include <archive.h>
 #include <archive_entry.h>
-#include "yk/entry.h" // Unified configuration parser
+#include "Yk/entry.h" // Unified configuration parser
 
 typedef struct {
     char symbol[8];
