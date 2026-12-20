@@ -1,5 +1,5 @@
 #define _GNU_SOURCE
-#include "yk/entry.h"
+#include "Yk/entry.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
