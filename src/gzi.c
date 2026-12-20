@@ -224,9 +224,9 @@ static int load_from_archive(const char *file, GZI_Image *img, const char *array
     struct archive_entry *entry;
 
     char *meta_data = NULL, *palette_data = NULL, *pxmap_data = NULL;
-
+    #ifdef YK_DEBUG
     printf("\n=== PASS 1 ===\n");
-
+    #endif
     a = archive_read_new();
     archive_read_support_format_tar(a);
     archive_read_support_filter_gzip(a);
@@ -250,7 +250,7 @@ static int load_from_archive(const char *file, GZI_Image *img, const char *array
         const char *base_name = strrchr(name, '/');
         if(base_name) base_name++;
         else base_name = name;
-
+	#ifdef YK_DEBUG
         printf("PASS1 FILE: '%s'\n", base_name);
 
         if(ends_with(base_name, ".meta")) {
@@ -260,31 +260,41 @@ static int load_from_archive(const char *file, GZI_Image *img, const char *array
         else {
             free(buf);
         }
+	#else
+	if(ends_with(base_name, ".meta")) {
+            meta_data = buf;
+        }
+        else {
+            free(buf);
+        }
+	#endif
     }
 
     archive_read_free(a);
-
+    #ifdef YK_DEBUG
     printf("\n=== META STATUS ===\n");
     printf("meta_data = %p\n", (void*)meta_data);
-
+    #endif
     if(!meta_data) {
         printf("FAIL: meta_data is NULL\n");
         return 0;
     }
-
+    #ifdef YK_DEBUG
     printf("\n=== PARSING META ===\n");
-
+    #endif
     GZI_Meta meta = parse_meta_sections(meta_data);
-
+    #ifdef YK_DEBUG
     printf("Sections found: %d\n", meta.section_count);
     printf("Looking for array: '%s'\n", array_name);
-
+    #endif
     GZI_Section *pick = NULL;
 
     for(int i = 0; i < meta.section_count; i++) {
+        #ifdef YK_DEBUG
         printf("Section[%d] = '%s'\n",
                i,
                meta.sections[i].array_name);
+	#endif
 
         if(strcmp(meta.sections[i].array_name, array_name) == 0) {
             pick = &meta.sections[i];
@@ -301,7 +311,7 @@ static int load_from_archive(const char *file, GZI_Image *img, const char *array
         free(meta.sections);
         return 0;
     }
-
+    #ifdef YK_DEBUG
     printf("\n=== PICK ===\n");
     printf("array_name   = '%s'\n", pick->array_name);
     printf("palette_file = '%s'\n", pick->palette_file);
@@ -310,7 +320,7 @@ static int load_from_archive(const char *file, GZI_Image *img, const char *array
     printf("height       = %d\n", pick->height);
 
     printf("\n=== PASS 2 ===\n");
-
+    #endif
     a = archive_read_new();
     archive_read_support_format_tar(a);
     archive_read_support_filter_gzip(a);
@@ -336,7 +346,7 @@ static int load_from_archive(const char *file, GZI_Image *img, const char *array
         const char *base_name = strrchr(name, '/');
         if(base_name) base_name++;
         else base_name = name;
-
+	#ifdef YK_DEBUG
         printf("PASS2 FILE: '%s'\n", base_name);
 
         if(strcmp(base_name, pick->palette_file) == 0) {
@@ -350,15 +360,26 @@ static int load_from_archive(const char *file, GZI_Image *img, const char *array
         else {
             free(buf);
         }
+	#else
+	if(strcmp(base_name, pick->palette_file) == 0) {
+            palette_data = buf;
+        }
+        else if(strcmp(base_name, pick->pxmap_file) == 0) {
+            pxmap_data = buf;
+        }
+        else {
+            free(buf);
+        }
+	#endif
     }
 
     archive_read_free(a);
-
+    #ifdef YK_DEBUG
     printf("\n=== FINAL STATUS ===\n");
     printf("meta_data    = %p\n", (void*)meta_data);
     printf("palette_data = %p\n", (void*)palette_data);
     printf("pxmap_data   = %p\n", (void*)pxmap_data);
-
+    #endif
     if(!meta_data)
         printf("FAIL: meta_data missing\n");
 
@@ -390,11 +411,11 @@ static int load_from_archive(const char *file, GZI_Image *img, const char *array
 
     img->width = pick->width;
     img->height = pick->height;
-
+    #ifdef YK_DEBUG
     printf("\n=== IMAGE LOAD ===\n");
-
+    #endif
     int success = 0;
-
+    #ifdef YK_DEBUG
     printf("Parsing palette...\n");
 
     if(parse_palette_mem(palette_data, img)) {
@@ -416,6 +437,19 @@ static int load_from_archive(const char *file, GZI_Image *img, const char *array
 
     printf("Final success = %d\n", success);
 
+    #else
+        if(parse_palette_mem(palette_data, img)) {
+
+        if(parse_pxmap_mem(pxmap_data, img)) {
+            success = 1;
+        }
+        else {
+        }
+    }
+    else {
+    }
+    #endif
+
     free(meta_data);
     free(palette_data);
     free(pxmap_data);
@@ -426,9 +460,10 @@ static int load_from_archive(const char *file, GZI_Image *img, const char *array
 
 /* ---------------- Public Loader ---------------- */
 GZI_Image *gzi_load(const char *path, const char *array_name) {
+    #ifdef YK_DEBUG
     printf("[GZI] path      = '%s'\n", path);
     printf("[GZI] array_name = '%s'\n", array_name);
-
+    #endif
     GZI_Image *img = calloc(1, sizeof(GZI_Image));
     if(!img) return NULL;
 

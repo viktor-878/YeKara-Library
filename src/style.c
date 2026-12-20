@@ -338,14 +338,14 @@ static int YkInitColorContext(Widget widget)
     }
 
     YkColorsInitialized = 1;
-
+    #ifdef YK_DEBUG
     printf(
         "[Yk] color context initialized: "
         "depth=%d visual=%d\n",
         attr.depth,
         attr.visual->class
     );
-
+    #endif
     return 1;
 }
 
@@ -951,7 +951,7 @@ static void YkApplyColorsRecursive(
             }
         }
 
-#ifdef YK_DEBUG_RENDERTABLE
+#ifdef YK_DEBUG
         printf(
             "[Yk] visiting %s, isGadget=%d\n",
             XtName(w),

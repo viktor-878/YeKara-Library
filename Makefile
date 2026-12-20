@@ -1,5 +1,5 @@
 CC      = gcc
-CFLAGS  = -Wall -Wextra -O2 -fPIC -DYK_DEBUG_RENDERTABLE
+CFLAGS  = -Wall -Wextra -O2 -fPIC
 LDFLAGS =
 LDLIBS  = -larchive -lXm -lXt -lX11 -lXpm
 

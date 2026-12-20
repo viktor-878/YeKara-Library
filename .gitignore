@@ -1,0 +1,4 @@
+*.o
+*.so
+yk-open-file
+yk-runner

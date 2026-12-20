@@ -152,9 +152,9 @@ YkInitWindow(
     
     if (argv && argv[0])
     load_bundle_icon(toplevel, argv[0]);
-
-	printf("THIS WINDOW IS A VALID YKINITWINDOW YEKARA WINDOW");
-
+	#ifdef YK_DEBUG
+	printf("THIS WINDOW IS A VALID YKINITWINDOW YEKARA WINDOW\n");
+	#endif
     /*
      * Initialize the Yekara resource/style system.
      */
