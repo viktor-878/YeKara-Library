@@ -9,8 +9,8 @@
 
 #include <Xm/XmAll.h>
 
-#include "yk/style.h"
-#include "yk/color.h"
+#include "Yk/style.h"
+#include "Yk/color.h"
 
 
 /* Ensure the layout tag macro is available for modern OpenMotif matching */
