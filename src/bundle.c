@@ -10,8 +10,8 @@
 #include <unistd.h>
 #include <limits.h>
 #include <sys/stat.h>
-#include "yk/bundle.h"
-#include "yk/entry.h" // Include your unified entry parser header
+#include "Yk/bundle.h"
+#include "Yk/entry.h" // Include your unified entry parser header
 
 #define MAX_APPS 256
 
